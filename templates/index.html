@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Vision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #090014, #16002e, #240046, #3c096c);
+            overflow-x: hidden;
+            color: white;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 2px, transparent 2px),
+                radial-gradient(circle at 80% 30%, rgba(255,255,255,0.12) 2px, transparent 2px),
+                radial-gradient(circle at 50% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,0.13) 2px, transparent 2px);
+            background-size: 200px 200px;
+            animation: starsMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes starsMove {
+            0% {
+                transform: translateY(0px);
+            }
+            100% {
+                transform: translateY(-200px);
+            }
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.4);
+        }
+
+        .logo span {
+            color: #ff00ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #ff00ff;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ff9df7;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 8%;
+            position: relative;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .left-side h1 {
+            font-size: 72px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .left-side h1 span {
+            color: #ff00ff;
+            text-shadow: 0 0 20px rgba(255,0,255,0.8);
+        }
+
+        .left-side p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons button {
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #ff00ff, #7b2cff);
+            color: white;
+            box-shadow: 0 0 25px rgba(255,0,255,0.4);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 35px rgba(255,0,255,0.8);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        .prediction-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 35px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prediction-card::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,0,255,0.2);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            filter: blur(40px);
+        }
+
+        .prediction-card h2 {
+            font-size: 34px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff00ff;
+            box-shadow: 0 0 15px rgba(255,0,255,0.5);
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ff00ff, #8b2dff);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .predict-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(255,0,255,0.7);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 17px;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .orb1 {
+            width: 250px;
+            height: 250px;
+            background: #ff00ff;
+            top: 10%;
+            left: 5%;
+        }
+
+        .orb2 {
+            width: 180px;
+            height: 180px;
+            background: #5f00ff;
+            bottom: 10%;
+            right: 8%;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .features {
+            width: 100%;
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: rgba(255,255,255,0.7);
+            font-size: 17px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.07);
+            border-radius: 30px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255,0,255,0.5);
+            box-shadow: 0 0 30px rgba(255,0,255,0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.75);
+            line-height: 1.8;
+        }
+
+        .quotes {
+            width: 100%;
+            padding: 100px 8%;
+        }
+
+        .quote-box {
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .quote-box h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .quote-box p {
+            font-size: 22px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.85);
+        }
+
+        footer {
+            width: 100%;
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.6);
+            margin-top: 50px;
+        }
+
+        @media(max-width: 980px) {
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .left-side {
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .left-side h1 {
+                font-size: 56px;
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .left-side h1 {
+                font-size: 42px;
+            }
+
+            .prediction-card {
+                padding: 30px 22px;
+            }
+
+            .section-title h2 {
+                font-size: 36px;
+            }
+
+            .quote-box {
+                padding: 40px 25px;
+            }
+
+            .quote-box p {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="floating-orb orb1"></div>
+    <div class="floating-orb orb2"></div>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            FUTURE <span>VISION</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#future">Future</a>
+            <a href="#features">Features</a>
+            <a href="#quotes">Mystic</a>
+        </div>
+
+    </nav>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="left-side">
+
+                <h1>
+                    Otkrij svoju <span>budućnost</span>
+                </h1>
+
+                <p>
+                    Upiši svoje ime, prezime i datum rođenja.
+                    Naš mistični algoritam će otkriti neverovatne,
+                    smešne, čudne ili fantastične događaje koji te čekaju.
+                    Nekada će biti ozbiljno, nekada potpuno ludo.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn">
+                        Pogledaj budućnost
+                    </button>
+
+                    <button class="secondary-btn">
+                        Tajanstvena energija
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="prediction-card" id="future">
+
+                <h2>
+                    Future Scanner
+                </h2>
+
+                <div class="form-group">
+                    <label>Ime</label>
+                    <input type="text" id="name" placeholder="Unesi ime">
+                </div>
+
+                <div class="form-group">
+                    <label>Prezime</label>
+                    <input type="text" id="surname" placeholder="Unesi prezime">
+                </div>
+
+                <div class="form-group">
+                    <label>Datum rođenja</label>
+                    <input type="date" id="birthdate">
+                </div>
+
+                <button class="predict-btn" onclick="predictFuture()">
+                    OTKRIJ SUDBINU
+                </button>
+
+                <div class="result-box" id="result">
+                    Tvoja budućnost će se pojaviti ovde...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <div class="section-title">
+            <h2>Neverovatne mogućnosti</h2>
+            <p>
+                Najmističniji sistem za gledanje budućnosti na internetu.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Kristalna kugla</h3>
+                <p>
+                    Naša digitalna kristalna kugla vidi više od običnih ljudi.
+                    Nekada vidi bogatstvo, a nekada vidi da ćeš zaboraviti gde si ostavio daljinski.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Mistična energija</h3>
+                <p>
+                    Kombinujemo energiju zvezda, interneta i malo haosa da bismo napravili najluđe prognoze.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Random proročanstva</h3>
+                <p>
+                    Svako predviđanje je drugačije.
+                    Nekad ćeš postati milioner, a nekad ćeš ispustiti burek na ulici.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Ultra dizajn</h3>
+                <p>
+                    Ljubičasta magija, svetleći efekti i futuristički stil prave iskustvo kao iz filma.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="quotes" id="quotes">
+
+        <div class="quote-box">
+
+            <h2>
+                Mistični citat dana
+            </h2>
+
+            <p id="quoteText">
+                "Budućnost pripada onima koji kliknu na dugme za sudbinu."
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Future Vision © 2026 | Tajne budućnosti čekaju na tebe.
+    </footer>
+
+    <script>
+
+        const predictions = [
+
+            "Sutra ćeš pronaći novac u staroj jakni.",
+            "Jednog dana postaćeš legenda u svom društvu zbog potpuno glupe stvari.",
+            "Vrlo uskoro ćeš pojesti najbolju picu u životu.",
+            "Budućnost kaže da ćeš slučajno poslati pogrešnu poruku pogrešnoj osobi.",
+            "Tvoja sreća raste svakim klikom na ovo dugme.",
+            "U narednih 7 dana neko će ti reći ogromnu glupost i ti ćeš se smejati sat vremena.",
+            "Sudbina vidi ogromnu količinu kebaba u tvojoj budućnosti.",
+            "Vrlo uskoro ćeš upoznati osobu koja obožava iste stvari kao ti.",
+            "Kristalna kugla vidi da ćeš ostati budan do 3 ujutru bez razloga.",
+            "Tvoje čarape uskoro neće imati par.",
+            "Sledi ti neočekivana sreća.",
+            "Budućnost kaže da ćeš jednom viknuti 'GDE MI JE TELEFON?' dok ga držiš u ruci.",
+            "Postoji velika šansa da ćeš uskoro dobiti dobru vest.",
+            "Sutra je savršen dan za novu avanturu.",
+            "U narednom periodu privlačićeš sreću kao magnet.",
+            "Neko će ti uskoro poslati poruku baš kad pomisliš na njega.",
+            "Velike stvari dolaze polako.",
+            "U tvojoj budućnosti postoji mnogo smeha.",
+            "Svemir kaže da treba više da spavaš.",
+            "Tvoja energija je danas veoma jaka.",
+            "Sudbina kaže da ćeš uskoro gledati seriju do kasno u noć.",
+            "Uskoro ćeš dobiti kompliment koji nećeš zaboraviti.",
+            "Neko tajno misli da si veoma zanimljiva osoba.",
+            "Kristalna kugla vidi ogroman uspeh.",
+            "Ali vidi i mnogo grickalica.",
+            "Vrlo uskoro ćeš se setiti pesme koju nisi čuo godinama.",
+            "Sledeća godina donosi neočekivane prilike.",
+            "Tvoj humor će uskoro spasiti neprijatnu situaciju.",
+            "Budućnost kaže da ćeš kupiti nešto što ti ne treba.",
+            "Postoji mogućnost da ćeš uskoro promeniti mišljenje o nečemu važnom.",
+            "Tvoje vreme dolazi.",
+            "Neko će uskoro biti ljubomoran na tvoju sreću.",
+            "Sudbina vidi mnogo pozitivne energije.",
+            "Ali i jednu veoma čudnu situaciju u prodavnici.",
+            "Velika sreća te prati.",
+            "Sutra ćeš se probuditi sa čudnom idejom.",
+            "Vrlo uskoro ćeš pronaći izgubljenu stvar.",
+            "Tvoj život ulazi u novu fazu.",
+            "Kristalna kugla kaže: ne veruj ljudima koji stavljaju kečap na picu.",
+            "Sledeći mesec bi mogao biti neverovatan.",
+            "Svemir želi da se više smeješ.",
+            "Pred tobom je veoma zanimljiv period.",
+            "Sutra ćeš slučajno pevati pesmu koju mrziš.",
+            "Tvoje ime će uskoro nekome ostati u glavi.",
+            "Veliki uspeh dolazi kada najmanje očekuješ.",
+            "U budućnosti vidiš mnogo ljubičaste boje.",
+            "Sudbina kaže da je vreme za promene.",
+            "Tvoja aura danas svetli jače nego inače.",
+            "Neko će ti uskoro reći veoma čudnu priču.",
+            "Sledeći vikend nosi neočekivanu avanturu."
+
+        ];
+
+        const quotes = [
+
+            "Budućnost nije zapisana, osim možda u ovom sajtu.",
+            "Sudbina voli hrabre ljude i dobre sendviče.",
+            "Zvezde kažu da treba verovati sebi.",
+            "Najjača energija dolazi iz dobre muzike i sna.",
+            "Kristalna kugla nikad ne zaboravlja.",
+            "Magija postoji za one koji je traže.",
+            "Nekada je najbolja odluka spontana odluka.",
+            "Svemir voli ljude sa dobrim humorom."
+
+        ];
+
+        function predictFuture() {
+
+            const name = document.getElementById("name").value;
+            const surname = document.getElementById("surname").value;
+            const birthdate = document.getElementById("birthdate").value;
+            const result = document.getElementById("result");
+
+            if(name === "" || surname === "" || birthdate === "") {
+
+                result.innerHTML = "Molimo popuni sva polja da bi kristalna kugla radila.";
+                return;
+
+            }
+
+            const randomPrediction = predictions[Math.floor(Math.random() * predictions.length)];
+
+            result.innerHTML = `
+                <div>
+                    <h3 style="margin-bottom:15px; font-size:26px; color:#ff9df7;">
+                        ${name} ${surname}
+                    </h3>
+
+                    <p>
+                        ${randomPrediction}
+                    </p>
+                </div>
+            `;
+
+            result.style.animation = "none";
+            void result.offsetWidth;
+            result.style.animation = "pulse 0.6s";
+
+        }
+
+        function randomQuote() {
+
+            const random = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById("quoteText").innerHTML = `"${random}"`;
+
+        }
+
+        setInterval(randomQuote, 5000);
+
+        const style = document.createElement('style');
+
+        style.innerHTML = `
+
+            @keyframes pulse {
+
+                0% {
+                    transform: scale(0.95);
+                    opacity: 0.5;
+                }
+
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+
+            }
+
+        `;
+
+        document.head.appendChild(style);
+
+        document.addEventListener("mousemove", function(e) {
+
+            const orb1 = document.querySelector(".orb1");
+            const orb2 = document.querySelector(".orb2");
+
+            let x = e.clientX / window.innerWidth;
+            let y = e.clientY / window.innerHeight;
+
+            orb1.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+            orb2.style.transform = `translate(-${x * 30}px, -${y * 30}px)`;
+
+        });
+
+    </script>
+
+</body>
+</html>
